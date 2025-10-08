@@ -18,11 +18,8 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
       - name: Run Playwright tests
-        run: npx playwright test --reporter=line
-      - name: Generate HTML Report
-        if: always()
-        run: npx playwright show-report
-      - name: Upload Playwright Report
+        run: npx playwright test
+      - name: Upload Playwright HTML Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
