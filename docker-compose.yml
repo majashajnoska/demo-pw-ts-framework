@@ -1,0 +1,10 @@
+version: "3"
+services:
+  playwright-tests:
+    build: .
+    container_name: playwright-tests
+    environment:
+      - BASE_URL=${BASE_URL}
+    volumes:
+      - ./playwright-report:/app/playwright-report
+    command: npx playwright test --reporter=html
