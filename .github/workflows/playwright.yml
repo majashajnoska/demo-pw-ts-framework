@@ -21,7 +21,7 @@ jobs:
         run: npx playwright test --reporter=line
       - name: Generate HTML Report
         if: always()
-        run: npx playwright show-report --output=playwright-report
+        run: npx playwright show-report
       - name: Upload Playwright Report
         if: always()
         uses: actions/upload-artifact@v4
